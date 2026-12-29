@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Nhạc Của Các Thế Giới</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nghe 350 hệ hành tinh có thật. Mỗi hành tinh quay đủ một vòng thì gảy một nốt, nhịp và cao độ lấy từ dữ liệu của NASA.">
+<meta name="theme-color" content="#05050c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nhạc Của Các Thế Giới">
+<meta property="og:description" content="350 hệ hành tinh có thật, mỗi vòng quay là một nốt nhạc.">
+<meta property="og:image" content="https://nguyenthienhieu71.github.io/nhac-cac-the-gioi/og.jpg">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="intro">
+<canvas id="stage" role="img" data-ta="stage"></canvas>
+<header>
+  <a class="mark" href="https://nguyenthienhieu71.github.io/">thiện hiếu</a>
+  <button id="lang" type="button"><span lang="vi">VI</span><span lang="en">EN</span></button>
+  <a class="tool" href="https://github.com/nguyenthienhieu71/nhac-cac-the-gioi">GitHub</a>
+</header>
+<main>
+  <section id="intro" aria-labelledby="title">
+    <h1 id="title" lang="vi"><span>Nhạc Của</span> <span>Các Thế Giới</span></h1>
+    <div><p data-t="lede"></p><p class="cta"><button class="btn" id="start" type="button" data-t="start"></button><button class="btn ghost" id="other" type="button" data-t="other"></button></p></div>
+  </section>
+  <section id="story"><h2><button id="name" type="button" aria-haspopup="dialog"></button></h2><p id="meta"></p><p id="about" aria-live="polite"></p></section>
+  <ol id="voices"></ol>
+  <section id="deck">
+    <canvas id="score" role="img" data-ta="score"></canvas>
+    <div class="row">
+      <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+      <label class="tempo"><span data-t="tempo"></span><input id="tempo" type="range" min="-2" max="2" step="0.05" value="0"></label>
+      <div class="set" id="tools" role="group" data-ta="tool"></div>
+      <div class="set" id="tunings" role="group" data-ta="tuning"></div>
+      <div class="set"><button id="hum" type="button" aria-pressed="true" data-t="hum"></button><button id="save" type="button" data-t="save"></button></div>
+      <p id="same"></p>
+    </div>
+  </section>
+</main>
+<dialog id="picker" aria-labelledby="picker-t">
+  <div class="head"><h2 id="picker-t" data-t="pick"></h2><button class="x" type="button" data-ta="close">×</button></div>
+  <div class="find"><input id="find" type="search" autocomplete="off" spellcheck="false"><button id="lucky" class="btn" type="button" data-t="lucky"></button></div>
+  <ul id="list"></ul>
+</dialog>
+<noscript><p style="padding:90px 20px;color:#fff">Trang này cần JavaScript.</p></noscript>
+</body>
+</html>
