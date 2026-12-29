@@ -3,7 +3,7 @@ import data from './systems.json';
 import { chain, laps, noteName, tempo, voices, wav, type System, type Tuning } from './music';
 import { Scene } from './scene';
 import { LEVEL, desk, hum, play, type Desk, type Tool } from './sound';
-import { current, has, num, setLang, span, star, t, world, type Key } from './words';
+import { current, heading, has, num, setLang, span, star, t, world, type Key } from './words';
 
 const $ = <T extends HTMLElement>(s: string) => document.querySelector(s) as T;
 const all = data as System[], LY = 3.2616, FIRST = ['TRAPPIST-1', 'HD 110067', 'Sun', 'TOI-178', 'Kepler-223', 'K2-138', 'Kepler-90', 'TOI-1136'];
@@ -46,7 +46,7 @@ function set(box: string, list: readonly string[], now: string, on: (k: string) 
   $(box).replaceChildren(...list.map((k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t(k as Key); b.setAttribute('aria-pressed', String(k === now)); b.onclick = () => on(k); return b; }));
 }
 function draw() {
-  document.documentElement.lang = current(); document.title = intro ? t('title') : `${star(system.name)} · ${t('title')}`;
+  document.documentElement.lang = current(); { const [a, b] = heading(), h = document.querySelectorAll('#title span'); h[0].textContent = a; h[1].textContent = b; } document.title = intro ? t('title') : `${star(system.name)} · ${t('title')}`;
   document.querySelectorAll<HTMLElement>('[data-t]').forEach((e) => { e.textContent = t(e.dataset.t as Key); }); document.querySelectorAll<HTMLElement>('[data-ta]').forEach((e) => e.setAttribute('aria-label', t(e.dataset.ta as Key)));
   $('#lang').setAttribute('aria-label', t('lang')); $<HTMLInputElement>('#find').placeholder = t('search'); $('#find').setAttribute('aria-label', t('search'));
   const p = system.planets, links = chain(system), beats = links.filter(Boolean).length, story = `s.${system.name}`;

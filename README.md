@@ -1,55 +1,54 @@
-# Nhạc Của Các Thế Giới
+# Music of the Worlds
 
-Nghe 350 hệ hành tinh có thật. Mỗi hành tinh quay đủ một vòng thì gảy một nốt.
+Listen to 350 real planetary systems. Every time a planet completes an orbit, it plucks a note.
 
-**[Mở và bật loa](https://nguyenthienhieu71.github.io/nhac-cac-the-gioi/)** · Tiếng Việt và English
+**[Open it and turn your sound on](https://nguyenthienhieu71.github.io/nhac-cac-the-gioi/)** · English and Vietnamese
 
-![Bảy hành tinh của TRAPPIST-1, quỹ đạo rung như dây đàn](docs/1.jpg)
+![The seven planets of TRAPPIST-1, their orbits shaking like strings](docs/1.jpg)
 
-## Nghe gì trước
+## Where to start
 
-- **TRAPPIST-1**: bảy hành tinh khớp nhịp với nhau theo chuỗi 8:5, 5:3, 3:2, 3:2, 4:3, 3:2.
-- **HD 110067**: sáu hành tinh, khớp gần như hoàn hảo.
-- **Kepler-223**: bốn hành tinh thành một hợp âm.
-- **Hệ Mặt Trời**: Sao Hải Vương 165 năm mới gảy một nốt.
+- **TRAPPIST-1**: seven planets locked in rhythm, in a chain of 8:5, 5:3, 3:2, 3:2, 4:3, 3:2.
+- **HD 110067**: six planets in almost perfect step.
+- **Kepler-223**: four planets that form a chord.
+- **The Solar System**: Neptune plays one note every 165 years.
 
-Đổi nhạc cụ, đổi nhịp, bấm vào một hành tinh để tắt tiếng nó, và tải 60 giây về máy dạng WAV.
+Change the instrument, change the tempo, click a planet to mute it, or download 60 seconds as a WAV file.
 
-## Từ quỹ đạo thành nốt nhạc
+## From orbit to note
 
-Chu kỳ quay là một tần số, chỉ quá trầm để nghe. TRAPPIST-1 b quay một vòng mất 1,51 ngày. Nâng tần số đó lên 27 quãng tám thì được 1.028 Hz, gần nốt C6. Cả hệ được nâng cùng số quãng tám, nên tỷ lệ giữa các nốt đúng bằng tỷ lệ giữa các chu kỳ. Hành tinh nào vẫn quá trầm thì được nâng thêm vài quãng tám nữa. Chọn **Đưa về thang âm** nếu muốn dễ nghe hơn là đúng.
+An orbital period is a frequency, only far too low to hear. TRAPPIST-1 b goes round once every 1.51 days. Raise that frequency by 27 octaves and you get 1,028 Hz, close to the note C6. The whole system is raised by the same number of octaves, so the ratios between notes are exactly the ratios between periods. A planet that is still too low is raised a few octaves more. Choose **On a scale** if you prefer pleasant to exact.
 
-| Tệp | Việc |
+| File | What it does |
 |---|---|
-| `src/music.ts` | Nhịp, cao độ, tìm cộng hưởng, ghi tệp WAV |
-| `src/string.ts`, `src/sound.ts` | Đàn tranh (Karplus–Strong), chuông, hơi thở, không dùng mẫu thu sẵn |
-| `src/scene.ts` | Vẽ quỹ đạo và khuông nhạc |
-| `src/music.test.ts` | Kiểm tra chuỗi cộng hưởng đã công bố, và dây đàn lệch không quá 3 cent |
+| `src/music.ts` | Rhythm, pitch, finding resonances, writing WAV files |
+| `src/string.ts`, `src/sound.ts` | Zither (Karplus–Strong), bells and breath, with no recorded samples |
+| `src/scene.ts` | Draws the orbits and the score |
+| `src/music.test.ts` | Checks the published resonance chains, and that the strings are never more than 3 cents out of tune |
 
-## Chỗ nào chưa thật
+## What is not real
 
-- Các hành tinh cùng xuất phát từ một vạch. Ngoài đời chúng không thẳng hàng như vậy.
-- Tỷ lệ như 3:2 ở đây nghĩa là chu kỳ gần với tỷ lệ đó. Có thật sự cộng hưởng hay không thì cần phân tích quỹ đạo kỹ hơn.
-- Khoảng cách giữa các quỹ đạo được nén lại cho vừa màn hình.
-- Nhạc cụ và tiếng nền của ngôi sao là do tôi chọn. Trong chân không không có âm thanh.
+- All the planets start from the same line. Real ones are not lined up like that.
+- A ratio such as 3:2 here means the periods are close to it. Whether it is a true resonance needs a closer study of the orbits.
+- The gaps between orbits are compressed to fit the screen.
+- I chose the instruments and the hum of the star. There is no sound in a vacuum.
 
-## Chạy trên máy
+## Run it locally
 
 ```bash
 npm install
-npm run dev      # mở http://localhost:5173
+npm run dev      # opens at http://localhost:5173
 npm test
-npm run build    # ra thư mục dist, chỉ gồm tệp tĩnh
+npm run build    # writes static files to dist
 ```
 
-Cần Node 22.18 trở lên. Mỗi lần đẩy lên `main`, GitHub Actions chạy test, build rồi đưa lên GitHub Pages.
+You need Node 22.18 or newer. Every push to `main` runs the tests on GitHub Actions, builds, and deploys to GitHub Pages.
 
-Làm mới dữ liệu: `node tools/build-systems.mjs duong/dan/exoplanets.csv`, với tệp CSV lấy từ dự án [Khám phá ngoại hành tinh](https://github.com/nguyenthienhieu71/kham-pha-ngoai-hanh-tinh).
+To refresh the data: `node tools/build-systems.mjs path/to/exoplanets.csv`, using the CSV file from my [exoplanet project](https://github.com/nguyenthienhieu71/kham-pha-ngoai-hanh-tinh).
 
-## Dữ liệu
+## Data
 
-- [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), bảng Planetary Systems Composite Parameters, tải ngày 20/12/2026. Kho này do Caltech vận hành theo hợp đồng với NASA trong Exoplanet Exploration Program.
-- Hệ Mặt Trời theo NASA Planetary Fact Sheet.
-- Phông chữ Anybody và Be Vietnam Pro theo giấy phép SIL Open Font License.
+- [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), Planetary Systems Composite Parameters table, downloaded on 20 December 2026. The archive is operated by Caltech, under contract with NASA under the Exoplanet Exploration Program.
+- The Solar System follows the NASA Planetary Fact Sheet.
 
-Mã nguồn theo giấy phép [MIT](LICENSE).
+Fonts: Anybody and Be Vietnam Pro, under the SIL Open Font License. Code: [MIT](LICENSE).
