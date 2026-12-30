@@ -2,7 +2,7 @@
 
 Listen to 350 real planetary systems. Every time a planet completes an orbit, it plucks a note.
 
-**[Open it and turn your sound on](https://nguyenthienhieu71.github.io/nhac-cac-the-gioi/)** · English and Vietnamese
+**[Open it and turn your sound on](https://nguyenthienhieu71.github.io/music-of-the-worlds/)** · English and Vietnamese
 
 ![The seven planets of TRAPPIST-1, their orbits shaking like strings](docs/1.jpg)
 
